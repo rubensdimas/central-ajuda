@@ -1,0 +1,19 @@
+name: Marcas [REVISAR]
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nenhum artigo com status published pode ter [REVISAR]
+        run: |
+          bad=$(grep -rlx --include='*.md' 'status: *published *' . | xargs -r grep -lF '[REVISAR]' || true)
+          if [ -n "$bad" ]; then
+            for f in $bad; do echo "::error file=${f#./}::tem [REVISAR] e está com status: published"; done
+            exit 1
+          fi
+          echo "OK: nenhum artigo publicado com [REVISAR]."
