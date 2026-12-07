@@ -3,7 +3,7 @@ site:
   title: Central de Ajuda do CREFITO-11
   structure:
     - type: space
-      key: space-central-ajuda   # não mude: o GitBook reconhece o espaço por esta chave
+      key: space-central-ajuda
       title: Central de Ajuda
       path: ajuda
       default: true
