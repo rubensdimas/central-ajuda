@@ -37,7 +37,7 @@ O GitHub Action `.github/workflows/revisar.yml` falha se um arquivo com `status:
 
 ## Como o Git Sync funciona
 
-O Git Sync liga um espaço do GitBook a este repositório, na branch `main`, nos dois sentidos:
+O Git Sync liga o site do GitBook a este repositório, na branch `main`, nos dois sentidos. A estrutura do site (nome, espaço e pasta) fica em `gitbook-docs.yaml`; não mude o campo `key` dele, senão o GitBook cria um espaço novo.
 
 - **GitHub → GitBook:** cada push na `main` atualiza o espaço.
 - **GitBook → GitHub:** cada alteração com merge no GitBook vira um commit na `main`, feito pelo GitBook.
